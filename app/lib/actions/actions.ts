@@ -1,0 +1,103 @@
+"use server"
+
+import { Pedido, Camisa } from "../types";
+import { supabase } from "../supabase/server";
+
+type EstadoFormulario = {
+  error: string | null;
+  errorTipo: "imagen" | "general" | null;
+  success: boolean;
+};
+
+async function crearCamisas(pedidoId: string, formData: FormData): Promise<{ error: string | null; errorTipo: "imagen" | "general" | null }> {
+
+    const colores = formData.getAll("color") as string[];
+    const tallas = formData.getAll("talla") as string[];
+    const detalles = formData.getAll("detalles") as string[];
+    const imagenes = formData.getAll("imagen") as File[];
+
+    const maxImageSize = 5 * 1024 * 1024
+
+    const resultados = await Promise.allSettled(
+        imagenes.map(async (imagen) => {
+
+            const nombreArchivo = `${crypto.randomUUID()}-${imagen.name}`;
+
+            if (imagen.size > maxImageSize) {
+                throw new Error(`La imagen ${nombreArchivo} supera los 5mb`)
+            }
+
+            const { data, error: uploadError } = await supabase.storage
+                .from("camisas_fotos")
+                .upload(nombreArchivo, imagen);
+
+            if (uploadError) {
+                throw new Error(uploadError.message);
+            }
+
+            const { data: urlData } = supabase.storage
+                .from("camisas_fotos")
+                .getPublicUrl(data.path);
+
+            return urlData.publicUrl;
+        })
+    );
+
+    const urls: (string | null)[] = resultados.map((resultado) =>
+        resultado.status === "fulfilled" ? resultado.value : null
+    );
+
+    const huboFalloDeImagen = urls.some((url) => url === null);
+
+    const camisas: Camisa[] = colores.map((color, i) => {
+        return {
+            pedido_id: pedidoId,
+            color,
+            talla: tallas[i],
+            detalles: detalles[i],
+            imagen_url: urls[i],
+        };
+    })
+
+    const { error } = await supabase.from("camisas").insert(camisas);
+
+    if (error) {
+        return { error: error.message, errorTipo: "general" };
+    }
+
+    if (huboFalloDeImagen) {
+        return { error: "Una o más imágenes no se pudieron subir.", errorTipo: "imagen" };
+    }
+
+    return { error: null, errorTipo: null };
+}
+
+export async function crearNuevoPedido(prevState: EstadoFormulario, formData: FormData): Promise<EstadoFormulario> {
+
+    const pedido: Pedido = {
+        nombre: formData.get("nombre") as string,
+        whatsapp: formData.get("whatsapp") as string,
+    };
+
+    if (!pedido.whatsapp) {
+        return { error: "El número de WhatsApp es obligatorio.", errorTipo: "general", success: false }
+    }
+
+    const {error, data} = await supabase
+    .from("pedidos")
+    .insert(pedido)
+    .select()
+    .single()
+
+    if(error) {
+        return { error: error.message, errorTipo: "general", success: false }
+    }
+
+    const resultadoCamisas = await crearCamisas(data.id, formData)
+
+    if(resultadoCamisas.error && resultadoCamisas.errorTipo === "general") {
+        return { error: resultadoCamisas.error, errorTipo: resultadoCamisas.errorTipo, success: false }
+    }
+
+    return { error: null, errorTipo: null, success: true };
+}
