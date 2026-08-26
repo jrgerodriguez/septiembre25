@@ -21,7 +21,8 @@ async function crearCamisas(pedidoId: string, formData: FormData): Promise<{ err
     const resultados = await Promise.allSettled(
         imagenes.map(async (imagen) => {
 
-            const nombreArchivo = `${crypto.randomUUID()}-${imagen.name}`;
+            const nombreLimpio = imagen.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+            const nombreArchivo = `${crypto.randomUUID()}-${nombreLimpio}`;
 
             if (imagen.size > maxImageSize) {
                 throw new Error(`La imagen ${nombreArchivo} supera los 5mb`)
