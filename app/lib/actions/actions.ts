@@ -39,13 +39,17 @@ async function crearCamisas(pedidoId: string, formData: FormData): Promise<{ err
                 .from("camisas_fotos")
                 .getPublicUrl(data.path);
 
-            return urlData.publicUrl;
+            return { path: data.path, url: urlData.publicUrl };
         })
     );
 
     const urls: (string | null)[] = resultados.map((resultado) =>
-        resultado.status === "fulfilled" ? resultado.value : null
+        resultado.status === "fulfilled" ? resultado.value.url : null
     );
+
+    const rutasSubidas = resultados
+        .filter((resultado) => resultado.status === "fulfilled")
+        .map((resultado) => resultado.value.path);
 
     const huboFalloDeImagen = urls.some((url) => url === null);
 
@@ -62,6 +66,12 @@ async function crearCamisas(pedidoId: string, formData: FormData): Promise<{ err
     const { error } = await supabase.from("camisas").insert(camisas);
 
     if (error) {
+        console.error("Error al insertar camisas:", error);
+
+        if (rutasSubidas.length > 0) {
+            await supabase.storage.from("camisas_fotos").remove(rutasSubidas);
+        }
+
         return { error: error.message, errorTipo: "general" };
     }
 
@@ -74,7 +84,10 @@ async function crearCamisas(pedidoId: string, formData: FormData): Promise<{ err
 
 export async function crearNuevoPedido(prevState: EstadoFormulario, formData: FormData): Promise<EstadoFormulario> {
 
-    const pedido: Pedido = {
+    const pedidoId = crypto.randomUUID();
+
+    const pedido: Pedido & { id: string } = {
+        id: pedidoId,
         nombre: formData.get("nombre") as string,
         whatsapp: formData.get("whatsapp") as string,
     };
@@ -83,17 +96,16 @@ export async function crearNuevoPedido(prevState: EstadoFormulario, formData: Fo
         return { error: "El número de WhatsApp es obligatorio.", errorTipo: "general", success: false }
     }
 
-    const {error, data} = await supabase
+    const { error } = await supabase
     .from("pedidos")
     .insert(pedido)
-    .select()
-    .single()
 
     if(error) {
+        console.error("Error al insertar pedido:", error);
         return { error: error.message, errorTipo: "general", success: false }
     }
 
-    const resultadoCamisas = await crearCamisas(data.id, formData)
+    const resultadoCamisas = await crearCamisas(pedidoId, formData)
 
     if(resultadoCamisas.error && resultadoCamisas.errorTipo === "general") {
         return { error: resultadoCamisas.error, errorTipo: resultadoCamisas.errorTipo, success: false }
