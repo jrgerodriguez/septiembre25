@@ -126,7 +126,7 @@ export default function OrderForm() {
       </button>
 
       {state.error && state.errorTipo === "imagen" ? (
-        <ErrorMessage>Tu imagen no se pudo subir (debe ser PNG), pero tus datos quedaron guardados. Te escribimos por WhatsApp para ayudarte con el diseño.</ErrorMessage>
+        <ErrorMessage>Tu imagen no se pudo subir (debe ser PNG o JPG), pero tus datos quedaron guardados. Te escribimos por WhatsApp para ayudarte con el diseño.</ErrorMessage>
       ) : state.error && state.errorTipo === "general" ? (
         <ErrorMessage>Algo salio mal, intentalo de nuevo mas tarde.</ErrorMessage>
       ): null}

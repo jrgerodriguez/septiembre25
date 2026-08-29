@@ -57,8 +57,8 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
       return;
     }
 
-    if (file.type !== "image/png") {
-      setFileError("Solo se permiten archivos en formato PNG.");
+    if (file.type !== "image/png" && file.type !== "image/jpeg") {
+      setFileError("Solo se permiten archivos en formato PNG o JPG.");
       setFileName(null);
       if (fileInputRef.current) fileInputRef.current.value = "";
       return;
@@ -233,7 +233,7 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
           </label>
           <p className="text-xs text-stone-400">
             Se imprimirá tal como la subas, exactamente como se verá en la camisa. Solo se
-            aceptan archivos PNG.
+            aceptan archivos PNG y JPG.
           </p>
         </div>
 
@@ -298,7 +298,7 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
             <p className="text-sm text-stone-600">
               <span className="font-medium text-rose-500">Sube tu diseño</span> o arrástralo aquí
             </p>
-            <p className="text-xs text-stone-400">Solo PNG</p>
+            <p className="text-xs text-stone-400">Solo PNG y JPG</p>
           </label>
         )}
         <input
@@ -306,13 +306,13 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
           id={`imagen-${id}`}
           name="imagen"
           type="file"
-          accept="image/png"
+          accept="image/png, image/jpeg"
           required
           onChange={handleFileChange}
           className="sr-only"
           onInvalid={(e) => {
             e.preventDefault()
-            setFileError("Debes subir la imagen del diseño para esta camisa (formato PNG).")
+            setFileError("Debes subir la imagen del diseño para esta camisa (formato PNG o JPG).")
             camisaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
           }}
         />
