@@ -33,3 +33,55 @@ export async function actualizarEstadoPedido(pedidoId: string, estado: Estado): 
     revalidatePath("/dashboard");
     return { error: null };
 }
+
+export async function eliminarPedido(pedidoId: string): Promise<{ error: string | null }> {
+
+    const supabase = await createClient()
+
+    const {
+        data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+        return { error: "No tienes permiso para hacer esto." };
+    }
+
+    //Obtener las url de las imagenes del bucket
+    const {data: camisas_urls, error: errorCamisas} = await supabase
+    .from("camisas")
+    .select("imagen_url")
+    .eq("pedido_id", pedidoId)
+
+    if (errorCamisas) {
+        return { error: errorCamisas.message };
+    }
+
+    //Reemplazar la url completa con solo el nombre del archivo
+    const camisasNombreCorrecto: (string)[] = camisas_urls
+    .filter((camisa) => camisa.imagen_url !== null)
+    .map((camisa) => 
+        camisa.imagen_url.split("/").pop()
+    )
+
+    //Borrar el pedido y camisas on cascade
+    const {error} = await supabase
+        .from("pedidos")
+        .delete()
+        .eq("id", pedidoId)
+
+    if (error) {
+        return { error: error.message };
+    }
+
+    //Borrar las imagenes del bucket
+    if (camisasNombreCorrecto.length > 0) {
+        const { error: errorStorage } = await supabase.storage.from("camisas_fotos").remove(camisasNombreCorrecto);
+
+        if (errorStorage) {
+            console.error("Error al borrar imágenes del bucket:", errorStorage);
+        }
+    }
+
+    revalidatePath("/dashboard");
+    return { error: null };
+}

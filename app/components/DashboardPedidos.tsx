@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { actualizarEstadoPedido } from "@/lib/actions/pedidos";
 import { Estado, PedidoConCamisas } from "@/lib/types";
+import { eliminarPedido } from "@/lib/actions/pedidos";
 
 const ESTADOS: { value: Estado; label: string }[] = [
   { value: "nuevo", label: "Nuevo" },
@@ -45,7 +46,11 @@ function whatsappHref(numero: string) {
 function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
   const [estado, setEstado] = useState<Estado>(pedido.estado);
   const [error, setError] = useState<string | null>(null);
+  const [modalError, setModalError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [isPendingBorrar, startTransitionBorrar] = useTransition();
+
 
   function handleEstadoChange(nuevoEstado: Estado) {
     const anterior = estado;
@@ -58,6 +63,20 @@ function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
         setEstado(anterior);
         setError(resultado.error);
       }
+    });
+  }
+
+  function handleBorrarPedido(pedidoId: string) {
+
+    startTransitionBorrar(async () => {
+      const resultado = await eliminarPedido(pedidoId)
+
+      if(resultado.error) {
+        setModalError(resultado.error);
+        return
+      }
+
+      setIsModalOpen(false)
     });
   }
 
@@ -106,6 +125,28 @@ function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
             </svg>
             WhatsApp
           </a>
+
+          <button
+            type="button"
+            aria-label="Eliminar pedido"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-red-200 text-red-500 transition-colors hover:bg-red-50"
+            onClick={() => setIsModalOpen(true)}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              className="h-4 w-4"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 7h12M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7m-8 0 .6 12.1a1.5 1.5 0 0 0 1.5 1.4h5.8a1.5 1.5 0 0 0 1.5-1.4L18 7"
+              />
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -170,6 +211,45 @@ function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
           ))}
         </div>
       </div>
+
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/40 px-4">
+          <div className="w-full max-w-sm rounded-2xl border border-rose-100 bg-white p-6 shadow-xl">
+            <h2 className="text-lg font-semibold text-stone-900">¿Eliminar este pedido?</h2>
+            <p className="mt-2 text-sm text-stone-500">
+              Se eliminará el pedido de <span className="font-medium text-stone-700">{pedido.nombre}</span> junto
+              con sus camisas. Esta acción no se puede deshacer.
+            </p>
+
+            {modalError && (
+              <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+                {modalError}
+              </p>
+            )}
+
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setModalError(null); 
+                  setIsModalOpen(false)
+                }}
+                className="rounded-full border border-rose-200 px-4 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-rose-50"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className="rounded-full bg-red-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-600"
+                onClick={() => handleBorrarPedido(pedido.id)}
+                disabled={isPendingBorrar}
+              >
+                {isPendingBorrar ? 'Eliminando...' : 'Eliminar'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
