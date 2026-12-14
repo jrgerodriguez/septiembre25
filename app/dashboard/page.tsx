@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/auth";
 import { logout } from "@/lib/actions/auth";
@@ -33,17 +34,26 @@ export default async function Dashboard() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="sticky top-0 z-10 border-b border-rose-100 bg-white/80 backdrop-blur-sm">
+      <header className="sticky top-0 z-10 border-b border-brand-100 bg-white/80 backdrop-blur-sm">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
           <div>
-            <p className="font-serif text-lg font-semibold text-stone-900">Septiembre 25</p>
+            <div className="relative aspect-[9/5] w-28 overflow-hidden rounded-lg">
+              <Image
+                src="/logo2.png"
+                alt="Pretty Nice Studio"
+                fill
+                priority
+                sizes="112px"
+                className="scale-[1.35] object-cover"
+              />
+            </div>
             <p className="text-xs text-stone-400">Panel de administración</p>
           </div>
 
           <form action={logout}>
             <button
               type="submit"
-              className="rounded-full border border-rose-200 px-4 py-2 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-50"
+              className="rounded-full border border-brand-200 px-4 py-2 text-sm font-medium text-brand-600 transition-colors hover:bg-brand-50"
             >
               Cerrar sesión
             </button>
