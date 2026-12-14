@@ -3,7 +3,19 @@
 import { useRef, useState } from "react";
 
 const TALLAS = ["S", "M", "L"];
-const COLORES = ["Blanco", "Beige", "Cafe", "Verde Oscuro", "Azul Marino", "Negro"];
+const COLORES = [
+  "Blanco",
+  "Beige",
+  "Cafe",
+  "Verde Oscuro",
+  "Azul Marino",
+  "Negro",
+  "Rojo",
+  "Amarillo Pastel",
+  "Rosado",
+  "Verde Olivo",
+  "Vino",
+];
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (

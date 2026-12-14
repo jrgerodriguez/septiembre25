@@ -34,10 +34,10 @@ export default async function Dashboard() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="sticky top-0 z-10 border-b border-brand-100 bg-white/80 backdrop-blur-sm">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
+      <header className="sticky top-0 z-10 bg-brand-600 shadow-sm">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
           <div>
-            <div className="relative aspect-[9/5] w-28 overflow-hidden rounded-lg">
+            <div className="relative aspect-[9/5] w-28 overflow-hidden">
               <Image
                 src="/logo2.png"
                 alt="Pretty Nice Studio"
@@ -47,13 +47,13 @@ export default async function Dashboard() {
                 className="scale-[1.35] object-cover"
               />
             </div>
-            <p className="text-xs text-stone-400">Panel de administración</p>
+            <p className="text-xs text-brand-200">Panel de administración</p>
           </div>
 
           <form action={logout}>
             <button
               type="submit"
-              className="rounded-full border border-brand-200 px-4 py-2 text-sm font-medium text-brand-600 transition-colors hover:bg-brand-50"
+              className="rounded-full border border-brand-300/60 px-4 py-2 text-sm font-medium text-brand-50 transition-colors hover:bg-brand-500"
             >
               Cerrar sesión
             </button>

@@ -22,7 +22,7 @@ export default function Home() {
               className="scale-[1.35] object-cover"
             />
           </h1>
-          <p className="mx-auto mt-3 max-w-sm text-stone-500">
+          <p className="mx-auto mt-3 max-w-sm text-stone-600">
             Cuéntanos qué diseño tienes en mente y lo imprimimos tal como lo imaginaste.
           </p>
         </div>

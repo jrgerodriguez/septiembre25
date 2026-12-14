@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f9f4f5;
   --foreground: #1c1917;
 }
 
@@ -11,15 +11,15 @@
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-playfair);
 
-  /* Granate del logo (#57232f) */
+  /* Granate del logo. brand-600 = fondo exacto de logo2.png */
   --color-brand-50: #faf5f6;
   --color-brand-100: #f3e6e9;
   --color-brand-200: #e6ccd2;
   --color-brand-300: #d1a5af;
   --color-brand-400: #a05a6a;
-  --color-brand-500: #6e2d3c;
-  --color-brand-600: #57232f;
-  --color-brand-700: #461c26;
+  --color-brand-500: #74303f;
+  --color-brand-600: #5a2330;
+  --color-brand-700: #461b25;
 }
 
 body {
