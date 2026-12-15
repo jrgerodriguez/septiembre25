@@ -6,13 +6,13 @@ import { crearNuevoPedido } from "@/lib/actions/actions";
 
 
 const inputClasses =
-  "w-full rounded-xl border border-brand-100 bg-brand-50/40 px-4 py-2.5 text-stone-900 placeholder:text-stone-400 transition-colors focus:border-brand-300 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100";
+  "w-full rounded-xl border border-brand-400 bg-brand-800 px-4 py-2.5 text-brand-50 placeholder:text-brand-300 transition-colors focus:border-celeste focus:outline-none focus:ring-4 focus:ring-celeste/25";
 
-const labelClasses = "text-sm font-medium text-stone-700";
+const labelClasses = "text-sm font-medium text-brand-100";
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-xs font-semibold uppercase tracking-wider text-brand-400">
+    <h2 className="text-xs font-semibold uppercase tracking-wider text-celeste">
       {children}
     </h2>
   );
@@ -42,8 +42,8 @@ export default function OrderForm() {
 
   if (state.success) {
     return (
-      <div className="flex w-full flex-col items-center gap-4 rounded-3xl border border-brand-100 bg-white p-10 text-center shadow-xl shadow-brand-100/50">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-brand-500">
+      <div className="flex w-full flex-col items-center gap-4 rounded-3xl border border-brand-500/60 bg-brand-600 p-10 text-center shadow-xl shadow-black/20">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-celeste/15 text-celeste">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -55,8 +55,8 @@ export default function OrderForm() {
             <path strokeLinecap="round" strokeLinejoin="round" d="m5 13 4 4L19 7" />
           </svg>
         </span>
-        <h2 className="text-xl font-semibold text-stone-900">¡Pedido enviado!</h2>
-        <p className="text-sm text-stone-500">
+        <h2 className="text-xl font-semibold text-brand-50">¡Pedido enviado!</h2>
+        <p className="text-sm text-brand-200">
           Gracias por tu pedido. Te contactaremos por WhatsApp para confirmar los detalles.
         </p>
       </div>
@@ -65,7 +65,7 @@ export default function OrderForm() {
 
   return (
     <form
-    className="flex w-full flex-col gap-8 rounded-3xl border border-brand-100 bg-white p-6 shadow-xl shadow-brand-100/50 sm:p-9"
+    className="flex w-full flex-col gap-8 rounded-3xl border border-brand-500/60 bg-brand-600 p-6 shadow-xl shadow-black/20 sm:p-9"
     action={formAction}
     >
       <div className="flex flex-col gap-5">
@@ -73,7 +73,7 @@ export default function OrderForm() {
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="nombre" className={labelClasses}>
-            Nombre <span className="text-brand-500">*</span>
+            Nombre <span className="text-celeste">*</span>
           </label>
           <input
             id="nombre"
@@ -87,7 +87,7 @@ export default function OrderForm() {
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="whatsapp" className={labelClasses}>
-            Número de WhatsApp <span className="text-brand-500">*</span>
+            Número de WhatsApp <span className="text-celeste">*</span>
           </label>
           <input
             ref={whatsappRef}
@@ -104,12 +104,12 @@ export default function OrderForm() {
               whatsappRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
             }}
           />
-          <p className="text-xs text-stone-400">Incluye tu código de país.</p>
+          <p className="text-xs text-brand-300">Incluye tu código de país.</p>
           {whatsappError && <ErrorMessage>{whatsappError}</ErrorMessage>}
         </div>
       </div>
 
-      <div className="h-px w-full bg-brand-50" />
+      <div className="h-px w-full bg-brand-500/60" />
 
       {/* Campo de camisas con id para separa cada una */}
 
@@ -119,7 +119,7 @@ export default function OrderForm() {
 
       <button
         type="button"
-        className="w-full rounded-full border-2 border-dashed border-brand-200 px-6 py-3 text-sm font-medium text-brand-500 transition-colors hover:border-brand-300 hover:bg-brand-50"
+        className="w-full rounded-full border-2 border-dashed border-brand-400 px-6 py-3 text-sm font-medium text-celeste transition-colors hover:border-celeste hover:bg-celeste/10"
         onClick={() => setCamisas(prev => [...prev, createCamisa()])}
       >
         + Agregar camisa
@@ -133,7 +133,7 @@ export default function OrderForm() {
 
       <button
         type="submit"
-        className="mt-2 w-full rounded-full bg-brand-500 px-6 py-3.5 text-base font-medium text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-600 hover:shadow-brand-300 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
+        className="mt-2 w-full rounded-full bg-celeste px-6 py-3.5 text-base font-semibold text-brand-800 shadow-lg shadow-black/20 transition-all hover:bg-celeste-light focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-celeste/40 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
         disabled={isPending}
       >
         {isPending ? 'Enviando...' : 'Enviar Pedido'}

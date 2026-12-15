@@ -33,8 +33,8 @@ export default async function Dashboard() {
   }));
 
   return (
-    <div className="flex flex-1 flex-col">
-      <header className="sticky top-0 z-10 bg-brand-600 shadow-sm">
+    <div className="tema-claro flex flex-1 flex-col bg-brand-50 text-stone-900">
+      <header className="sticky top-0 z-10 bg-brand-700 shadow-md shadow-brand-900/20">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
           <div>
             <div className="relative aspect-[9/5] w-28 overflow-hidden">
@@ -47,13 +47,13 @@ export default async function Dashboard() {
                 className="scale-[1.35] object-cover"
               />
             </div>
-            <p className="text-xs text-brand-200">Panel de administración</p>
+            <p className="text-xs text-brand-300">Panel de administración</p>
           </div>
 
           <form action={logout}>
             <button
               type="submit"
-              className="rounded-full border border-brand-300/60 px-4 py-2 text-sm font-medium text-brand-50 transition-colors hover:bg-brand-500"
+              className="rounded-full border border-brand-400 px-4 py-2 text-sm font-medium text-brand-50 transition-colors hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-celeste/40"
             >
               Cerrar sesión
             </button>
@@ -63,8 +63,8 @@ export default async function Dashboard() {
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
         <div className="mb-8">
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-stone-900">Pedidos</h1>
-          <p className="mt-1 text-sm text-stone-500">
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-brand-700">Pedidos</h1>
+          <p className="mt-1 text-sm text-stone-600">
             {pedidos.length} {pedidos.length === 1 ? "pedido registrado" : "pedidos registrados"}
           </p>
         </div>

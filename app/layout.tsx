@@ -14,7 +14,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Septiembre25 | Pedidos",
+  title: "Pretty Nice | Pedidos",
   description: "Haz tu pedido personalizado.",
 };
 
@@ -24,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${geistSans.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-linear-to-b from-brand-100/70 via-background to-background text-stone-900">
+      <body className="min-h-full flex flex-col bg-brand-700 text-brand-50">
         <div className="flex-1 flex flex-col">{children}</div>
         <Footer />
       </body>

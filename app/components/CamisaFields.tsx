@@ -19,7 +19,7 @@ const COLORES = [
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-xs font-semibold uppercase tracking-wider text-brand-400">
+    <h2 className="text-xs font-semibold uppercase tracking-wider text-celeste">
       {children}
     </h2>
   );
@@ -27,7 +27,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 
 export function ErrorMessage({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
+    <div className="flex items-center gap-2 rounded-xl border border-red-300/40 bg-red-950/40 px-3 py-2 text-sm font-medium text-red-200">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
@@ -48,9 +48,9 @@ export function ErrorMessage({ children }: { children: React.ReactNode }) {
 }
 
 const inputClasses =
-  "w-full rounded-xl border border-brand-100 bg-brand-50/40 px-4 py-2.5 text-stone-900 placeholder:text-stone-400 transition-colors focus:border-brand-300 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100";
+  "w-full rounded-xl border border-brand-400 bg-brand-800 px-4 py-2.5 text-brand-50 placeholder:text-brand-300 transition-colors focus:border-celeste focus:outline-none focus:ring-4 focus:ring-celeste/25";
 
-const labelClasses = "text-sm font-medium text-stone-700";
+const labelClasses = "text-sm font-medium text-brand-100";
 
 const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: number, onEliminar: (id: string) => void, id: string, puedeEliminar: boolean }) => {
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -119,20 +119,20 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
     }
 
   return (
-    <div ref={camisaRef} className="flex flex-col gap-5 rounded-2xl border border-brand-100 bg-brand-50/20 p-5 sm:p-6">
+    <div ref={camisaRef} className="flex flex-col gap-5 rounded-2xl border border-brand-500/60 bg-brand-700/60 p-5 sm:p-6">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-xs font-semibold text-white">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-celeste text-xs font-semibold text-brand-800">
             {numero}
           </span>
-          <p className="text-base font-semibold text-stone-900">Camisa {numero}</p>
+          <p className="text-base font-semibold text-brand-50">Camisa {numero}</p>
         </div>
 
         {puedeEliminar && (
             <button
             type="button"
             aria-label={`Eliminar camisa ${numero}`}
-            className="flex items-center justify-center rounded-full p-1.5 text-stone-400 transition-colors hover:bg-brand-100 hover:text-brand-500"
+            className="flex items-center justify-center rounded-full p-1.5 text-brand-300 transition-colors hover:bg-red-300/10 hover:text-red-200"
             onClick={() => onEliminar(id)}
             >
             <svg
@@ -163,7 +163,7 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
           <div className="flex flex-col gap-1.5">
 
             <label htmlFor={`color-${id}`} className={labelClasses}>
-              Color de camisa <span className="text-brand-500">*</span>
+              Color de camisa <span className="text-celeste">*</span>
             </label>
 
             <select
@@ -193,7 +193,7 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
 
           <div className="flex flex-col gap-1.5">
             <label htmlFor={`talla-${id}`} className={labelClasses}>
-              Talla de camisa <span className="text-brand-500">*</span>
+              Talla de camisa <span className="text-celeste">*</span>
             </label>
             <select
               id={`talla-${id}`}
@@ -235,22 +235,22 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
         </div>
       </div>
 
-    <div className="h-px w-full bg-brand-50" />
+    <div className="h-px w-full bg-brand-500/60" />
 
 <div className="flex flex-col gap-3">
         <SectionTitle>Diseño</SectionTitle>
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`imagen-${id}`} className={labelClasses}>
-            Imagen del diseño <span className="text-brand-500">*</span>
+            Imagen del diseño <span className="text-celeste">*</span>
           </label>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-brand-300">
             Se imprimirá tal como la subas, exactamente como se verá en la camisa. Solo se
             aceptan archivos PNG y JPG.
           </p>
         </div>
 
         {previewUrl ? (
-          <div className="relative overflow-hidden rounded-xl border border-brand-100 bg-white">
+          <div className="relative overflow-hidden rounded-xl border border-brand-400 bg-white">
             <img
               src={previewUrl}
               alt="Vista previa del diseño"
@@ -260,7 +260,7 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
               type="button"
               onClick={handleRemoveFile}
               aria-label="Quitar imagen"
-              className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-stone-900/70 text-white transition-colors hover:bg-brand-500"
+              className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-brand-900/80 text-white transition-colors hover:bg-red-600"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -276,7 +276,7 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
           </div>
         ) : null}
         {fileName && (
-          <p className="truncate text-xs text-stone-400">{fileName}</p>
+          <p className="truncate text-xs text-brand-300">{fileName}</p>
         )}
         {!previewUrl && (
           <label
@@ -289,8 +289,8 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
             onDrop={handleDrop}
             className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed px-4 py-8 text-center transition-colors ${
               isDragging
-                ? "border-brand-400 bg-brand-50"
-                : "border-brand-200 bg-brand-50/40 hover:border-brand-300 hover:bg-brand-50"
+                ? "border-celeste bg-celeste/10"
+                : "border-brand-400 bg-brand-800 hover:border-celeste hover:bg-celeste/5"
             }`}
           >
             <svg
@@ -299,7 +299,7 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
               fill="none"
               stroke="currentColor"
               strokeWidth={1.5}
-              className="h-8 w-8 text-brand-400"
+              className="h-8 w-8 text-celeste"
             >
               <path
                 strokeLinecap="round"
@@ -307,10 +307,10 @@ const CamisaFields = ({ numero, onEliminar, id, puedeEliminar }: { numero: numbe
                 d="M12 16.5V9m0 0 3.5 3.5M12 9 8.5 12.5M20.25 16.5v2.25A2.25 2.25 0 0 1 18 21H6a2.25 2.25 0 0 1-2.25-2.25V16.5"
               />
             </svg>
-            <p className="text-sm text-stone-600">
-              <span className="font-medium text-brand-500">Sube tu diseño</span> o arrástralo aquí
+            <p className="text-sm text-brand-200">
+              <span className="font-medium text-celeste">Sube tu diseño</span> o arrástralo aquí
             </p>
-            <p className="text-xs text-stone-400">Solo PNG y JPG</p>
+            <p className="text-xs text-brand-300">Solo PNG y JPG</p>
           </label>
         )}
         <input

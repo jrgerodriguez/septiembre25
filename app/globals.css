@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f9f4f5;
-  --foreground: #1c1917;
+  --background: #5a2330;
+  --foreground: #fbf3f4;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -11,18 +12,41 @@
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-playfair);
 
-  /* Granate del logo. brand-600 = fondo exacto de logo2.png */
-  --color-brand-50: #faf5f6;
+  /* Granate del logo. brand-700 = fondo exacto de logo2.png.
+     Texto: 50 (principal), 200 (secundario), 300 (tenue). Todos ≥4.5:1 sobre 600/700/800.
+     400/500 solo para bordes, nunca para texto. */
+  --color-brand-50: #fbf3f4;
   --color-brand-100: #f3e6e9;
   --color-brand-200: #e6ccd2;
   --color-brand-300: #d1a5af;
-  --color-brand-400: #a05a6a;
-  --color-brand-500: #74303f;
-  --color-brand-600: #5a2330;
-  --color-brand-700: #461b25;
+  --color-brand-400: #a86b79;
+  --color-brand-500: #8a4556;
+  --color-brand-600: #6b2a3a; /* tarjetas */
+  --color-brand-700: #5a2330; /* fondo de página = logo */
+  --color-brand-800: #471b26; /* inputs */
+  --color-brand-900: #36141d;
+
+  /* Celeste de las letras del logo: acento (botones, links, foco) */
+  --color-celeste: #b8cce4;
+  --color-celeste-light: #d3e0ef;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* Opciones nativas de <select> legibles en tema oscuro */
+option {
+  background-color: var(--color-brand-800);
+  color: var(--color-brand-50);
+}
+
+/* Zona clara (dashboard): controles nativos en modo claro */
+.tema-claro {
+  color-scheme: light;
+}
+.tema-claro option {
+  background-color: #ffffff;
+  color: #1c1917;
 }

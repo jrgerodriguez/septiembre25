@@ -12,30 +12,30 @@ const ESTADOS: { value: Estado; label: string }[] = [
 ];
 
 const estadoBadgeClasses: Record<Estado, string> = {
-  nuevo: "bg-brand-100 text-brand-600",
-  en_proceso: "bg-amber-100 text-amber-700",
-  completado: "bg-emerald-100 text-emerald-700",
+  nuevo: "bg-brand-100 text-brand-700",
+  en_proceso: "bg-amber-100 text-amber-800",
+  completado: "bg-emerald-100 text-emerald-800",
 };
 
 const estadoTextClasses: Record<Estado, string> = {
-  nuevo: "text-brand-600",
-  en_proceso: "text-amber-600",
-  completado: "text-emerald-600",
+  nuevo: "text-brand-700",
+  en_proceso: "text-amber-700",
+  completado: "text-emerald-700",
 };
 
 const selectClasses =
-  "rounded-full border border-brand-100 bg-brand-50/40 px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors focus:border-brand-300 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100";
+  "rounded-full border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-800 transition-colors focus:border-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-700/15";
 
 const filtroActivoClasses: Record<Estado, string> = {
-  nuevo: "border-brand-500 bg-brand-500 text-white",
-  en_proceso: "border-amber-500 bg-amber-500 text-white",
-  completado: "border-emerald-500 bg-emerald-500 text-white",
+  nuevo: "border-brand-700 bg-brand-700 text-white",
+  en_proceso: "border-amber-700 bg-amber-700 text-white",
+  completado: "border-emerald-700 bg-emerald-700 text-white",
 };
 
 const filtroInactivoClasses: Record<Estado, string> = {
-  nuevo: "border-brand-200 bg-white text-brand-400 hover:bg-brand-50",
-  en_proceso: "border-amber-200 bg-white text-amber-500 hover:bg-amber-50",
-  completado: "border-emerald-200 bg-white text-emerald-500 hover:bg-emerald-50",
+  nuevo: "border-brand-300 bg-white text-brand-700 hover:bg-brand-50",
+  en_proceso: "border-amber-300 bg-white text-amber-800 hover:bg-amber-50",
+  completado: "border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-50",
 };
 
 function whatsappHref(numero: string) {
@@ -81,15 +81,15 @@ function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
   }
 
   return (
-    <div className="flex flex-col gap-5 rounded-2xl border border-brand-100 bg-white p-5 shadow-sm sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-brand-50 pb-5">
+    <div className="flex flex-col gap-5 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-stone-100 pb-5">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-600">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-700 text-sm font-semibold text-white">
             {pedido.nombre.charAt(0).toUpperCase()}
           </span>
           <div>
             <p className="text-base font-semibold text-stone-900">{pedido.nombre}</p>
-            <p className="mt-0.5 text-xs text-stone-400">{pedido.created_at}</p>
+            <p className="mt-0.5 text-xs text-stone-500">{pedido.created_at}</p>
           </div>
         </div>
 
@@ -117,7 +117,7 @@ function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
             href={whatsappHref(pedido.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-emerald-600"
+            className="flex items-center gap-1.5 rounded-full bg-emerald-700 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-emerald-800"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
@@ -129,7 +129,7 @@ function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
           <button
             type="button"
             aria-label="Eliminar pedido"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-red-200 text-red-500 transition-colors hover:bg-red-50"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-red-200 text-red-700 transition-colors hover:bg-red-50"
             onClick={() => setIsModalOpen(true)}
           >
             <svg
@@ -157,7 +157,7 @@ function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
       )}
 
       <div>
-        <p className="mb-3 text-xs font-semibold tracking-wider text-stone-400 uppercase">
+        <p className="mb-3 text-xs font-semibold tracking-wider text-stone-500 uppercase">
           Camisas ({pedido.camisas.length})
         </p>
 
@@ -165,19 +165,19 @@ function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
           {pedido.camisas.map((camisa) => (
             <div
               key={camisa.id}
-              className="flex items-center gap-4 rounded-xl border border-brand-100 bg-brand-50/20 p-3"
+              className="flex items-center gap-4 rounded-xl border border-stone-200 bg-stone-50 p-3"
             >
               {camisa.imagen_url ? (
                 <div className="relative shrink-0">
                   <img
                     src={camisa.imagen_url}
                     alt={`Diseño de camisa ${camisa.color}`}
-                    className="h-36 w-36 rounded-lg border border-brand-100 bg-white object-contain"
+                    className="h-36 w-36 rounded-lg border border-stone-200 bg-white object-contain"
                   />
                   <a
                     href={`${camisa.imagen_url}?download`}
                     aria-label="Descargar imagen"
-                    className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-stone-900/70 text-white transition-colors hover:bg-brand-500"
+                    className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-stone-900/70 text-white transition-colors hover:bg-brand-700"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -196,7 +196,7 @@ function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
                   </a>
                 </div>
               ) : (
-                <div className="flex h-36 w-36 shrink-0 items-center justify-center rounded-lg border border-dashed border-brand-200 bg-white text-center text-xs text-stone-400">
+                <div className="flex h-36 w-36 shrink-0 items-center justify-center rounded-lg border border-dashed border-stone-300 bg-white text-center text-xs text-stone-500">
                   Sin imagen
                 </div>
               )}
@@ -205,7 +205,7 @@ function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
                 <p className="font-medium text-stone-900">
                   {camisa.color} · Talla {camisa.talla}
                 </p>
-                {camisa.detalles && <p className="mt-0.5 text-stone-500">{camisa.detalles}</p>}
+                {camisa.detalles && <p className="mt-0.5 text-stone-600">{camisa.detalles}</p>}
               </div>
             </div>
           ))}
@@ -213,11 +213,11 @@ function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/40 px-4">
-          <div className="w-full max-w-sm rounded-2xl border border-brand-100 bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/50 px-4">
+          <div className="w-full max-w-sm rounded-2xl border border-stone-200 bg-white p-6 shadow-xl">
             <h2 className="text-lg font-semibold text-stone-900">¿Eliminar este pedido?</h2>
-            <p className="mt-2 text-sm text-stone-500">
-              Se eliminará el pedido de <span className="font-medium text-stone-700">{pedido.nombre}</span> junto
+            <p className="mt-2 text-sm text-stone-600">
+              Se eliminará el pedido de <span className="font-medium text-stone-900">{pedido.nombre}</span> junto
               con sus camisas. Esta acción no se puede deshacer.
             </p>
 
@@ -234,13 +234,13 @@ function PedidoCard({ pedido }: { pedido: PedidoConCamisas }) {
                   setModalError(null); 
                   setIsModalOpen(false)
                 }}
-                className="rounded-full border border-brand-200 px-4 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-brand-50"
+                className="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-50"
               >
                 Cancelar
               </button>
               <button
                 type="button"
-                className="rounded-full bg-red-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-600"
+                className="rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700 disabled:opacity-60"
                 onClick={() => handleBorrarPedido(pedido.id)}
                 disabled={isPendingBorrar}
               >
@@ -279,8 +279,8 @@ export default function DashboardPedidos({ pedidos }: { pedidos: PedidoConCamisa
     <div className="flex w-full flex-col gap-8">
       <div className="grid grid-cols-3 gap-3 sm:gap-4">
         {ESTADOS.map((e) => (
-          <div key={e.value} className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm sm:p-5">
-            <p className="text-xs font-medium tracking-wider text-stone-400 uppercase">{e.label}</p>
+          <div key={e.value} className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
+            <p className="text-xs font-medium tracking-wider text-stone-500 uppercase">{e.label}</p>
             <p className={`mt-2 text-2xl font-semibold sm:text-3xl ${estadoTextClasses[e.value]}`}>
               {conteos[e.value]}
             </p>
@@ -311,13 +311,13 @@ export default function DashboardPedidos({ pedidos }: { pedidos: PedidoConCamisa
               </svg>
             )}
             {e.label}
-            <span className={filtros[e.value] ? "text-white/80" : "opacity-70"}>{conteos[e.value]}</span>
+            <span className="opacity-80">{conteos[e.value]}</span>
           </button>
         ))}
       </div>
 
       {pedidosVisibles.length === 0 ? (
-        <p className="rounded-2xl border border-brand-100 bg-white p-6 text-center text-sm text-stone-400">
+        <p className="rounded-2xl border border-stone-200 bg-white p-6 text-center text-sm text-stone-500">
           No hay pedidos para mostrar.
         </p>
       ) : (
